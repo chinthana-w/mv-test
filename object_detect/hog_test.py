@@ -1,3 +1,15 @@
+"""Detect people with OpenCV's default HOG detector and show the boxes.
+
+Requires --image / -i (the help text says "first image"). Resizes the
+image so its width is at most 400 pixels, runs HOG detectMultiScale with
+winStride (4, 4), padding (8, 8), and scale 1.05, and draws those boxes
+in BGR (0, 0, 255) on a copy. Applies imutils non-maxima suppression
+with overlapThresh 0.65 and draws the kept boxes in BGR (0, 255, 0) on
+the resized image. Prints the substring after the last "/" in the path
+(the whole path when there is no slash) and the box counts before and
+after suppression, then shows windows titled "Before NMS" and "After NMS"
+until a key is pressed.
+"""
 #  imports
 from __future__ import print_function
 import argparse, imutils, cv2

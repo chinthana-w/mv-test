@@ -1,3 +1,10 @@
+"""Show two rotation helpers on one image, in steps of 15 degrees.
+
+Requires --first / -f. For angles 0, 15, ..., 345, displays
+imutils.rotate in a window titled "Rotated (Problematic)", waiting for
+a key after each angle, then imutils.rotate_bound in a window titled
+"Rotated (Correct)", again waiting for a key after each angle.
+"""
 #  imports
 import argparse, imutils, cv2
 

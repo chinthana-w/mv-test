@@ -1,3 +1,14 @@
+"""Score two images with SSIM and box regions where they differ.
+
+Requires --first / -f and --second / -s. Converts both to grayscale and
+calls skimage.metrics.structural_similarity with full=True. Prints
+"SSIM: {score}". Multiplies the difference image by 255 and casts it to
+uint8, thresholds it with THRESH_BINARY_INV combined with THRESH_OTSU,
+and draws a rectangle in BGR (0, 0, 255) around each external contour
+on both color images. Shows windows titled "Original", "Modified",
+"Diff", and "Thresh" until a key is pressed. This script does not resize
+either image or check that the two arrays have the same shape.
+"""
 #  imports
 from skimage.metrics import structural_similarity as ssim
 import argparse, imutils, cv2

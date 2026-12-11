@@ -1,3 +1,10 @@
+"""Print the size and one pixel of road.jpg, then draw on a copy.
+
+Reads road.jpg from the current working directory. Prints height, width,
+and the BGR value at row 100, column 100. On a copy, draws a rectangle
+from (1000, 1000) to (1350, 1250) and the text "This is an orange box"
+at (1010, 980), both in BGR (0, 150, 255), and writes img_out.png.
+"""
 import cv2, imutils
 
 img = cv2.imread("road.jpg")

@@ -1,3 +1,14 @@
+"""Run a cascade classifier, label each detection, and write img.png.
+
+Requires --first / -f. Converts that image to grayscale and calls
+CascadeClassifier on args["cascade"], then detectMultiScale with
+scaleFactor 1.3, minNeighbors 10, and minSize (750, 750). The argument
+parser never defines a cascade argument, so after --first parses
+successfully the lookup args["cascade"] has no matching key. The loop
+labels each detection "Cat #N" in BGR (0, 0, 255); the comment on that
+loop calls them cat faces. Writes img.png in the current working
+directory. No cascade file is in this directory.
+"""
 #  imports
 import argparse, imutils, cv2
 
@@ -12,6 +23,7 @@ img = cv2.imread(args["first"])
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
     
+# The parser never adds "cascade", so this key is missing after a normal parse.
 detector = cv2.CascadeClassifier(args["cascade"])
 rects = detector.detectMultiScale(gray, scaleFactor=1.3,
 	minNeighbors=10, minSize=(750, 750))

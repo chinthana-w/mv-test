@@ -1,3 +1,13 @@
+"""Mask a webcam frame with an HSV range and box the matching region.
+
+Opens camera index 0 and, until the q key is pressed, converts each BGR
+frame to HSV, builds a mask with the lower and upper bounds below, and
+keeps only those pixels. The inline comment calls that range blue. The
+bounds in this file are (60, 35, 140) and (180, 255, 255). Draws the
+mask's bounding rectangle on the frame in BGR (0, 150, 255) and shows
+three windows: frame, mask, and result. Then destroys the windows and
+releases the camera.
+"""
 import cv2, numpy as np
 
 cap = cv2.VideoCapture(0)
